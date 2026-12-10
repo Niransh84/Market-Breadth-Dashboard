@@ -75,16 +75,7 @@ data is 1M. Fixing the caption is a dashboard change and needs Nerav's approval.
 
 ### docs/
 - `YAHOO_RUNBOOK.md` — detailed pull runbook (TradingView list calls, fallbacks,
-  validation). Its section 3 still lists the old `combine_market_breadth.py` and
-  `build_focus_tab.py` steps; those are retired (see legacy/).
-
-### legacy/ — superseded, kept for history, not used in the nightly run
-- `scripts/combine_market_breadth.py`, `focus/build_focus_tab.py` — original
-  Market Breadth dashboard build (retired Nov 18, 2026).
-- `scripts/build_qqq_data.py`, `build_liquid_data.py`, `build_liquid_tv1.py`,
-  `build_etf_data.py`, `fetch_etf_screener.py`, `fetch_liquid_screener.sh` —
-  older TradingView-based pulls replaced by the Yahoo pulls.
-- `rsi/build_rsi_dashboard.py` — earlier RSI builder ("review only").
+  validation).
 
 ## Dependencies
 - Python 3.13, `pandas`, `yfinance` (pull venv: `/workspace/artifacts/yahoo_test/venv`)
