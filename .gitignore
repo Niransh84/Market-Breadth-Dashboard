@@ -1,0 +1,22 @@
+# Data outputs and caches — never commit
+*_data.json
+*.done
+*.lock
+raw/
+last_good/
+# CSV exports
+*.csv
+# Backups, scratch, previews, screenshots
+*.bak
+*.bak*
+*.bak_*
+preview/
+scratch/
+shots*/
+*.png
+# Environments / tooling
+venv/
+.venv*/
+__pycache__/
+*.pyc
+node_modules/
