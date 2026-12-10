@@ -1,0 +1,75 @@
+{
+ "saved_at": "2026-11-11T12:46:15-06:00",
+ "standing": true,
+ "supersedes": "/workspace/artifacts/scripts/crypto_public_scan_path.json",
+ "use_connector": true,
+ "do_not_use": "public coin/scan path (https://scanner.tradingview.com/coin/scan)",
+ "source": "TradingView1 MCP connector (user-TradingView1, mcp-tv-run-screener)",
+ "connector": "user-TradingView1",
+ "tool": "mcp-tv-run-screener",
+ "arguments": {
+  "market": "crypto",
+  "symbol_types": [
+   "spot"
+  ],
+  "filters": {
+   "market_cap_calc": [
+    1000000001,
+    null
+   ]
+  },
+  "columns": [
+   "name",
+   "description",
+   "close",
+   "EMA50",
+   "EMA200",
+   "ATRP",
+   "market_cap_calc",
+   "exchange",
+   "crypto_common_categories",
+   "crypto_total_rank",
+   "24h_vol_cmc",
+   "24h_close_change|5",
+   "RSI|60",
+   "RSI|120",
+   "RSI|240",
+   "RSI",
+   "RSI|1W",
+   "RSI|1M"
+  ],
+  "sort_by": "market_cap_calc",
+  "sort_order": "desc",
+  "limit": 150
+ },
+ "exclusions": {
+  "audit": "/workspace/artifacts/raw/crypto_exclusion_audit.json",
+  "also_exclude_industry_map_Stable": true,
+  "apply_same_21_stablecoin_or_alias_exclusions": true
+ },
+ "industry_map": "/workspace/artifacts/scripts/crypto_industry_map.json",
+ "industry_unknowns": "Other",
+ "short_name": "leaf of CRYPTO:BTCUSD-style symbol (BTC), not BTCUSD",
+ "volume_field": "24h_vol_cmc",
+ "rank": "1..n by market_cap after exclusions",
+ "quadrants": {
+  "Leading": "close>EMA50 and close>EMA200",
+  "Weakening": "close<=EMA50 and close>EMA200",
+  "Improving": "close>EMA50 and close<=EMA200",
+  "Lagging": "otherwise"
+ },
+ "output": "/workspace/artifacts/crypto_data.json",
+ "write_only_on_success": true,
+ "refresh_only_on_PM_request": true,
+ "next_scheduled_pull_note": "Do not pull until PM requests; next expected is the 7 PM America/Chicago nightly refresh unless PM asks sooner.",
+ "rsi_columns": {
+  "RSI|60": "rsi_1h",
+  "RSI|120": "rsi_2h",
+  "RSI|240": "rsi_4h",
+  "RSI": "rsi_d",
+  "RSI|1W": "rsi_w",
+  "RSI|1M": "rsi_m"
+ },
+ "rsi_rule": "Added Nov 13, 2026 (Nerav approved in PM chat): store RSI(14) on each row as rsi_1h, rsi_2h, rsi_4h, rsi_d, rsi_w, rsi_m in the same single pull. RSI only, no candle open/close for crypto, no extra batch calls. Everything else unchanged.",
+ "rsi_saved_at": "2026-11-13T15:18:00-06:00"
+}
