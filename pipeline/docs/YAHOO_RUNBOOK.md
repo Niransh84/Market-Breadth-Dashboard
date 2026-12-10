@@ -126,24 +126,35 @@ Validate before continuing: QQQ total should be 101 (TV list plus ARM, ASML,
 PDD, all with close/EMA20/EMA60/ATRP). Liquid count > 0 with required fields.
 ETF count ≥ 60 of 75, with any misses listed in `missing`.
 
-## 3. Combine, Focus List, and RSI dashboard
+## 3. RSI dashboard build, QC, and publish
 
-Same production commands as before. Run only after the pulls above succeed.
+Run only after the pulls above succeed (plus the Crypto pull).
 
-```bash
-python3 /workspace/artifacts/scripts/combine_market_breadth.py
+1. **Build (Combine Bot).** Combine Bot runs the data-only RSI refresh, which
+   reads the four production JSONs and the master template and replaces only
+   the two data blocks (`const TS = {...}` and the JSON between
+   `/*DATASETS_START*/` and `/*DATASETS_END*/`):
 
-python3 /workspace/artifacts/focus/build_focus_tab.py \
-  --input /workspace/artifacts/market_breadth.html \
-  --in-place --backup \
-  --json /workspace/artifacts/focus/focus_evidence.json
+   ```bash
+   python3 /workspace/artifacts/rsi/refresh_user_rsi.py \
+     --master /workspace/artifacts/rsi/user_version/rsi_dashboard_user_20261117.html \
+     --out /workspace/artifacts/rsi/rsi_dashboard_live.html
+   ```
 
-python3 /workspace/artifacts/rsi/refresh_user_rsi.py \
-  --master /workspace/artifacts/rsi/user_version/rsi_dashboard_user_20261117.html \
-  --out /workspace/artifacts/rsi/rsi_dashboard_live.html
-```
+   The report must show `non_data_identical: true`.
 
-Combine reads `/workspace/artifacts/{qqq,liquid,crypto,etf}_data.json` and
-writes `/workspace/artifacts/market_breadth.html`. A tab whose data timestamp
-is not today America/Chicago is marked stale and is not written to
-`/workspace/cache/last_good/`.
+2. **QC console checks.** Load each tab in headless Chrome and confirm no
+   console errors and that counts match the data:
+
+   ```bash
+   cd /workspace/artifacts/rsi && node check_console.mjs
+   ```
+
+   PM Bot then QCs each JSON and the built HTML read-only (row counts,
+   timestamps, size, SHA-256, feature markers).
+
+3. **Publish (Pages Bot).** Pages Bot publishes
+   `/workspace/artifacts/rsi/rsi_dashboard_live.html` as root `index.html` in
+   `niransh84/Market-Breadth-Dashboard` (commit on `main`, push to
+   `origin main`). PM Bot then checks that the live page's SHA-256 matches
+   the build.
