@@ -1,0 +1,1008 @@
+{
+  "status": "approved by Nerav 2026-11-18 \u2014 applied by yahoo_qqq_pull.py and yahoo_liquid_pull.py to the industry field (dashboard By Industry grouping). ETF is unchanged. Draft copy remains at yahoo_test/industry_map_draft.json.",
+  "created_at": "2026-11-18T05:19:12-06:00",
+  "sources": {
+    "yahoo_industries_from": [
+      "/workspace/artifacts/yahoo_test/prod_candidate/qqq_data.json",
+      "/workspace/artifacts/yahoo_test/prod_candidate/liquid_data.json"
+    ],
+    "etf_categories_from": "/workspace/artifacts/scripts/etf_universe.json"
+  },
+  "counts": {
+    "yahoo_industries_in_qqq_and_liquid": 88,
+    "yahoo_industries_mapped": 88,
+    "etf_short_categories": 52,
+    "etf_categories_used_in_map": 27,
+    "etf_categories_with_no_stock_equivalent": 25
+  },
+  "yahoo_industries": [
+    {
+      "yahoo_industry": "Advertising Agencies",
+      "qqq": 1,
+      "liquid": 2,
+      "examples": [
+        "APP",
+        "TTD"
+      ]
+    },
+    {
+      "yahoo_industry": "Aerospace & Defense",
+      "qqq": 4,
+      "liquid": 4,
+      "examples": [
+        "SPCX",
+        "HONA",
+        "RKLB"
+      ]
+    },
+    {
+      "yahoo_industry": "Agricultural Inputs",
+      "qqq": 0,
+      "liquid": 2,
+      "examples": [
+        "CTVA",
+        "MOS"
+      ]
+    },
+    {
+      "yahoo_industry": "Airlines",
+      "qqq": 0,
+      "liquid": 3,
+      "examples": [
+        "AAL",
+        "DAL",
+        "LUV"
+      ]
+    },
+    {
+      "yahoo_industry": "Airports & Air Services",
+      "qqq": 0,
+      "liquid": 1,
+      "examples": [
+        "JOBY"
+      ]
+    },
+    {
+      "yahoo_industry": "Apparel Manufacturing",
+      "qqq": 0,
+      "liquid": 1,
+      "examples": [
+        "VFC"
+      ]
+    },
+    {
+      "yahoo_industry": "Apparel Retail",
+      "qqq": 1,
+      "liquid": 4,
+      "examples": [
+        "ROST",
+        "TJX",
+        "GAP"
+      ]
+    },
+    {
+      "yahoo_industry": "Asset Management",
+      "qqq": 0,
+      "liquid": 2,
+      "examples": [
+        "OWL",
+        "ASST"
+      ]
+    },
+    {
+      "yahoo_industry": "Auto & Truck Dealerships",
+      "qqq": 0,
+      "liquid": 1,
+      "examples": [
+        "CVNA"
+      ]
+    },
+    {
+      "yahoo_industry": "Auto Manufacturers",
+      "qqq": 1,
+      "liquid": 5,
+      "examples": [
+        "TSLA",
+        "F",
+        "STLA"
+      ]
+    },
+    {
+      "yahoo_industry": "Auto Parts",
+      "qqq": 1,
+      "liquid": 1,
+      "examples": [
+        "ORLY",
+        "AUR"
+      ]
+    },
+    {
+      "yahoo_industry": "Banks - Diversified",
+      "qqq": 0,
+      "liquid": 1,
+      "examples": [
+        "C"
+      ]
+    },
+    {
+      "yahoo_industry": "Banks - Regional",
+      "qqq": 0,
+      "liquid": 1,
+      "examples": [
+        "NU"
+      ]
+    },
+    {
+      "yahoo_industry": "Beverages - Non-Alcoholic",
+      "qqq": 4,
+      "liquid": 3,
+      "examples": [
+        "PEP",
+        "MNST",
+        "CCEP"
+      ]
+    },
+    {
+      "yahoo_industry": "Biotechnology",
+      "qqq": 4,
+      "liquid": 4,
+      "examples": [
+        "VRTX",
+        "REGN",
+        "MRNA"
+      ]
+    },
+    {
+      "yahoo_industry": "Building Materials",
+      "qqq": 0,
+      "liquid": 2,
+      "examples": [
+        "JHX",
+        "CRH"
+      ]
+    },
+    {
+      "yahoo_industry": "Building Products & Equipment",
+      "qqq": 0,
+      "liquid": 1,
+      "examples": [
+        "CARR"
+      ]
+    },
+    {
+      "yahoo_industry": "Capital Markets",
+      "qqq": 0,
+      "liquid": 12,
+      "examples": [
+        "IREN",
+        "MARA",
+        "WULF"
+      ]
+    },
+    {
+      "yahoo_industry": "Chemicals",
+      "qqq": 0,
+      "liquid": 1,
+      "examples": [
+        "DOW"
+      ]
+    },
+    {
+      "yahoo_industry": "Communication Equipment",
+      "qqq": 2,
+      "liquid": 7,
+      "examples": [
+        "CSCO",
+        "LITE",
+        "ONDS"
+      ]
+    },
+    {
+      "yahoo_industry": "Computer Hardware",
+      "qqq": 3,
+      "liquid": 9,
+      "examples": [
+        "STX",
+        "SNDK",
+        "WDC"
+      ]
+    },
+    {
+      "yahoo_industry": "Confectioners",
+      "qqq": 1,
+      "liquid": 0,
+      "examples": [
+        "MDLZ"
+      ]
+    },
+    {
+      "yahoo_industry": "Conglomerates",
+      "qqq": 1,
+      "liquid": 0,
+      "examples": [
+        "HON"
+      ]
+    },
+    {
+      "yahoo_industry": "Consumer Electronics",
+      "qqq": 1,
+      "liquid": 0,
+      "examples": [
+        "AAPL"
+      ]
+    },
+    {
+      "yahoo_industry": "Copper",
+      "qqq": 0,
+      "liquid": 1,
+      "examples": [
+        "FCX"
+      ]
+    },
+    {
+      "yahoo_industry": "Credit Services",
+      "qqq": 1,
+      "liquid": 2,
+      "examples": [
+        "PYPL",
+        "SOFI"
+      ]
+    },
+    {
+      "yahoo_industry": "Department Stores",
+      "qqq": 0,
+      "liquid": 1,
+      "examples": [
+        "M"
+      ]
+    },
+    {
+      "yahoo_industry": "Diagnostics & Research",
+      "qqq": 1,
+      "liquid": 0,
+      "examples": [
+        "IDXX"
+      ]
+    },
+    {
+      "yahoo_industry": "Discount Stores",
+      "qqq": 2,
+      "liquid": 0,
+      "examples": [
+        "WMT",
+        "COST"
+      ]
+    },
+    {
+      "yahoo_industry": "Drug Manufacturers - General",
+      "qqq": 2,
+      "liquid": 3,
+      "examples": [
+        "AMGN",
+        "GILD",
+        "BMY"
+      ]
+    },
+    {
+      "yahoo_industry": "Drug Manufacturers - Specialty & Generic",
+      "qqq": 0,
+      "liquid": 4,
+      "examples": [
+        "HIMS",
+        "VTRS",
+        "TEVA"
+      ]
+    },
+    {
+      "yahoo_industry": "Electrical Equipment & Parts",
+      "qqq": 0,
+      "liquid": 3,
+      "examples": [
+        "BE",
+        "FPS",
+        "VRT"
+      ]
+    },
+    {
+      "yahoo_industry": "Electronic Components",
+      "qqq": 0,
+      "liquid": 2,
+      "examples": [
+        "APH",
+        "GLW"
+      ]
+    },
+    {
+      "yahoo_industry": "Electronic Gaming & Multimedia",
+      "qqq": 1,
+      "liquid": 1,
+      "examples": [
+        "TTWO",
+        "RBLX"
+      ]
+    },
+    {
+      "yahoo_industry": "Engineering & Construction",
+      "qqq": 1,
+      "liquid": 0,
+      "examples": [
+        "FER"
+      ]
+    },
+    {
+      "yahoo_industry": "Entertainment",
+      "qqq": 1,
+      "liquid": 3,
+      "examples": [
+        "NFLX",
+        "SKYD",
+        "FOXA"
+      ]
+    },
+    {
+      "yahoo_industry": "Farm & Heavy Construction Machinery",
+      "qqq": 1,
+      "liquid": 1,
+      "examples": [
+        "PCAR",
+        "CNH"
+      ]
+    },
+    {
+      "yahoo_industry": "Financial Data & Stock Exchanges",
+      "qqq": 0,
+      "liquid": 1,
+      "examples": [
+        "COIN"
+      ]
+    },
+    {
+      "yahoo_industry": "Footwear & Accessories",
+      "qqq": 0,
+      "liquid": 2,
+      "examples": [
+        "NKE",
+        "ONON"
+      ]
+    },
+    {
+      "yahoo_industry": "Gambling",
+      "qqq": 0,
+      "liquid": 1,
+      "examples": [
+        "DKNG"
+      ]
+    },
+    {
+      "yahoo_industry": "Gold",
+      "qqq": 0,
+      "liquid": 6,
+      "examples": [
+        "CDE",
+        "BTG",
+        "EQX"
+      ]
+    },
+    {
+      "yahoo_industry": "Grocery Stores",
+      "qqq": 0,
+      "liquid": 2,
+      "examples": [
+        "ACI",
+        "KR"
+      ]
+    },
+    {
+      "yahoo_industry": "Health Information Services",
+      "qqq": 0,
+      "liquid": 1,
+      "examples": [
+        "TEM"
+      ]
+    },
+    {
+      "yahoo_industry": "Healthcare Plans",
+      "qqq": 0,
+      "liquid": 3,
+      "examples": [
+        "CVS",
+        "UNH",
+        "OSCR"
+      ]
+    },
+    {
+      "yahoo_industry": "Household & Personal Products",
+      "qqq": 0,
+      "liquid": 1,
+      "examples": [
+        "KMB"
+      ]
+    },
+    {
+      "yahoo_industry": "Industrial Distribution",
+      "qqq": 1,
+      "liquid": 1,
+      "examples": [
+        "FAST",
+        "QXO"
+      ]
+    },
+    {
+      "yahoo_industry": "Information Technology Services",
+      "qqq": 0,
+      "liquid": 6,
+      "examples": [
+        "CIFR",
+        "APLD",
+        "FIS"
+      ]
+    },
+    {
+      "yahoo_industry": "Internet Content & Information",
+      "qqq": 4,
+      "liquid": 7,
+      "examples": [
+        "GOOGL",
+        "GOOG",
+        "META"
+      ]
+    },
+    {
+      "yahoo_industry": "Internet Retail",
+      "qqq": 3,
+      "liquid": 4,
+      "examples": [
+        "AMZN",
+        "MELI",
+        "DASH"
+      ]
+    },
+    {
+      "yahoo_industry": "Leisure",
+      "qqq": 0,
+      "liquid": 1,
+      "examples": [
+        "AS"
+      ]
+    },
+    {
+      "yahoo_industry": "Lodging",
+      "qqq": 1,
+      "liquid": 0,
+      "examples": [
+        "MAR"
+      ]
+    },
+    {
+      "yahoo_industry": "Medical Devices",
+      "qqq": 2,
+      "liquid": 2,
+      "examples": [
+        "GEHC",
+        "DXCM",
+        "BSX"
+      ]
+    },
+    {
+      "yahoo_industry": "Medical Instruments & Supplies",
+      "qqq": 1,
+      "liquid": 4,
+      "examples": [
+        "ISRG",
+        "MDLN",
+        "AVTR"
+      ]
+    },
+    {
+      "yahoo_industry": "Mortgage Finance",
+      "qqq": 0,
+      "liquid": 1,
+      "examples": [
+        "RKT"
+      ]
+    },
+    {
+      "yahoo_industry": "Oil & Gas Drilling",
+      "qqq": 0,
+      "liquid": 1,
+      "examples": [
+        "RIG"
+      ]
+    },
+    {
+      "yahoo_industry": "Oil & Gas E&P",
+      "qqq": 1,
+      "liquid": 7,
+      "examples": [
+        "FANG",
+        "DVN",
+        "PR"
+      ]
+    },
+    {
+      "yahoo_industry": "Oil & Gas Equipment & Services",
+      "qqq": 1,
+      "liquid": 3,
+      "examples": [
+        "BKR",
+        "SLB",
+        "HAL"
+      ]
+    },
+    {
+      "yahoo_industry": "Oil & Gas Integrated",
+      "qqq": 0,
+      "liquid": 2,
+      "examples": [
+        "XOM",
+        "CVE"
+      ]
+    },
+    {
+      "yahoo_industry": "Oil & Gas Midstream",
+      "qqq": 0,
+      "liquid": 3,
+      "examples": [
+        "VG",
+        "KMI",
+        "WMB"
+      ]
+    },
+    {
+      "yahoo_industry": "Other Industrial Metals & Mining",
+      "qqq": 0,
+      "liquid": 1,
+      "examples": [
+        "MP"
+      ]
+    },
+    {
+      "yahoo_industry": "Other Precious Metals & Mining",
+      "qqq": 0,
+      "liquid": 1,
+      "examples": [
+        "HL"
+      ]
+    },
+    {
+      "yahoo_industry": "Packaged Foods",
+      "qqq": 0,
+      "liquid": 4,
+      "examples": [
+        "KHC",
+        "CAG",
+        "GIS"
+      ]
+    },
+    {
+      "yahoo_industry": "Packaging & Containers",
+      "qqq": 0,
+      "liquid": 1,
+      "examples": [
+        "IP"
+      ]
+    },
+    {
+      "yahoo_industry": "Personal Services",
+      "qqq": 0,
+      "liquid": 1,
+      "examples": [
+        "ROL"
+      ]
+    },
+    {
+      "yahoo_industry": "REIT - Mortgage",
+      "qqq": 0,
+      "liquid": 2,
+      "examples": [
+        "AGNC",
+        "NLY"
+      ]
+    },
+    {
+      "yahoo_industry": "REIT - Specialty",
+      "qqq": 0,
+      "liquid": 1,
+      "examples": [
+        "WY"
+      ]
+    },
+    {
+      "yahoo_industry": "Railroads",
+      "qqq": 1,
+      "liquid": 0,
+      "examples": [
+        "CSX"
+      ]
+    },
+    {
+      "yahoo_industry": "Real Estate Services",
+      "qqq": 0,
+      "liquid": 2,
+      "examples": [
+        "COMP",
+        "CSGP"
+      ]
+    },
+    {
+      "yahoo_industry": "Rental & Leasing Services",
+      "qqq": 0,
+      "liquid": 1,
+      "examples": [
+        "SUNB"
+      ]
+    },
+    {
+      "yahoo_industry": "Resorts & Casinos",
+      "qqq": 0,
+      "liquid": 1,
+      "examples": [
+        "LVS"
+      ]
+    },
+    {
+      "yahoo_industry": "Restaurants",
+      "qqq": 1,
+      "liquid": 2,
+      "examples": [
+        "SBUX",
+        "CMG"
+      ]
+    },
+    {
+      "yahoo_industry": "Scientific & Technical Instruments",
+      "qqq": 0,
+      "liquid": 1,
+      "examples": [
+        "COHR"
+      ]
+    },
+    {
+      "yahoo_industry": "Semiconductor Equipment & Materials",
+      "qqq": 4,
+      "liquid": 4,
+      "examples": [
+        "AMAT",
+        "LRCX",
+        "KLAC"
+      ]
+    },
+    {
+      "yahoo_industry": "Semiconductors",
+      "qqq": 13,
+      "liquid": 14,
+      "examples": [
+        "NVDA",
+        "AVGO",
+        "AMD"
+      ]
+    },
+    {
+      "yahoo_industry": "Silver",
+      "qqq": 0,
+      "liquid": 1,
+      "examples": [
+        "AG"
+      ]
+    },
+    {
+      "yahoo_industry": "Software - Application",
+      "qqq": 11,
+      "liquid": 13,
+      "examples": [
+        "SHOP",
+        "ADP",
+        "ADBE"
+      ]
+    },
+    {
+      "yahoo_industry": "Software - Infrastructure",
+      "qqq": 7,
+      "liquid": 16,
+      "examples": [
+        "MSFT",
+        "PLTR",
+        "PANW"
+      ]
+    },
+    {
+      "yahoo_industry": "Solar",
+      "qqq": 0,
+      "liquid": 1,
+      "examples": [
+        "ENPH"
+      ]
+    },
+    {
+      "yahoo_industry": "Specialty Business Services",
+      "qqq": 3,
+      "liquid": 1,
+      "examples": [
+        "CTAS",
+        "TRI",
+        "CPRT"
+      ]
+    },
+    {
+      "yahoo_industry": "Specialty Chemicals",
+      "qqq": 1,
+      "liquid": 0,
+      "examples": [
+        "LIN"
+      ]
+    },
+    {
+      "yahoo_industry": "Specialty Industrial Machinery",
+      "qqq": 0,
+      "liquid": 1,
+      "examples": [
+        "SMR"
+      ]
+    },
+    {
+      "yahoo_industry": "Specialty Retail",
+      "qqq": 0,
+      "liquid": 3,
+      "examples": [
+        "TSCO",
+        "GME",
+        "BBWI"
+      ]
+    },
+    {
+      "yahoo_industry": "Steel",
+      "qqq": 0,
+      "liquid": 1,
+      "examples": [
+        "CLF"
+      ]
+    },
+    {
+      "yahoo_industry": "Telecom Services",
+      "qqq": 2,
+      "liquid": 3,
+      "examples": [
+        "TMUS",
+        "CMCSA",
+        "T"
+      ]
+    },
+    {
+      "yahoo_industry": "Travel Services",
+      "qqq": 2,
+      "liquid": 3,
+      "examples": [
+        "BKNG",
+        "ABNB",
+        "CCL"
+      ]
+    },
+    {
+      "yahoo_industry": "Trucking",
+      "qqq": 1,
+      "liquid": 0,
+      "examples": [
+        "ODFL"
+      ]
+    },
+    {
+      "yahoo_industry": "Utilities - Independent Power Producers",
+      "qqq": 1,
+      "liquid": 2,
+      "examples": [
+        "CEG",
+        "OKLO",
+        "VST"
+      ]
+    },
+    {
+      "yahoo_industry": "Utilities - Regulated Electric",
+      "qqq": 3,
+      "liquid": 1,
+      "examples": [
+        "AEP",
+        "XEL",
+        "EXC"
+      ]
+    }
+  ],
+  "etf_short_categories": [
+    "AI",
+    "Aerospace",
+    "Agriculture",
+    "Airlines",
+    "Auto",
+    "Biotech",
+    "Cannabis",
+    "China",
+    "Clean Energy",
+    "Communication",
+    "Copper",
+    "Crypto",
+    "Cybersecurity",
+    "Discretionary",
+    "Dow",
+    "EV",
+    "Emerging Markets",
+    "Energy",
+    "Financials",
+    "Gaming",
+    "Genomics",
+    "Gold",
+    "Health Care",
+    "Homebuilders",
+    "Industrials",
+    "Infrastructure",
+    "Innovation",
+    "Materials",
+    "Memory",
+    "Natural Gas",
+    "Neocloud",
+    "Oil",
+    "Palladium",
+    "Photonics",
+    "Platinum",
+    "QQQ",
+    "Real Estate",
+    "Regional Banks",
+    "S&P 500",
+    "Semiconductors",
+    "Silver",
+    "Small Caps",
+    "Software",
+    "Solar",
+    "Space",
+    "Staples",
+    "Tech",
+    "Transportation",
+    "Travel",
+    "Uranium",
+    "Utilities",
+    "Wheat"
+  ],
+  "yahoo_to_etf_category": {
+    "Advertising Agencies": "Communication",
+    "Aerospace & Defense": "Aerospace",
+    "Agricultural Inputs": "Agriculture",
+    "Airlines": "Airlines",
+    "Airports & Air Services": "Transportation",
+    "Apparel Manufacturing": "Discretionary",
+    "Apparel Retail": "Discretionary",
+    "Asset Management": "Financials",
+    "Auto & Truck Dealerships": "Auto",
+    "Auto Manufacturers": "Auto",
+    "Auto Parts": "Auto",
+    "Banks - Diversified": "Financials",
+    "Banks - Regional": "Regional Banks",
+    "Beverages - Non-Alcoholic": "Staples",
+    "Biotechnology": "Biotech",
+    "Building Materials": "Materials",
+    "Building Products & Equipment": "Industrials",
+    "Capital Markets": "Financials",
+    "Chemicals": "Materials",
+    "Communication Equipment": "Tech",
+    "Computer Hardware": "Tech",
+    "Confectioners": "Staples",
+    "Conglomerates": "Industrials",
+    "Consumer Electronics": "Tech",
+    "Copper": "Copper",
+    "Credit Services": "Financials",
+    "Department Stores": "Discretionary",
+    "Diagnostics & Research": "Health Care",
+    "Discount Stores": "Staples",
+    "Drug Manufacturers - General": "Health Care",
+    "Drug Manufacturers - Specialty & Generic": "Health Care",
+    "Electrical Equipment & Parts": "Industrials",
+    "Electronic Components": "Tech",
+    "Electronic Gaming & Multimedia": "Gaming",
+    "Engineering & Construction": "Industrials",
+    "Entertainment": "Communication",
+    "Farm & Heavy Construction Machinery": "Industrials",
+    "Financial Data & Stock Exchanges": "Financials",
+    "Footwear & Accessories": "Discretionary",
+    "Gambling": "Gaming",
+    "Gold": "Gold",
+    "Grocery Stores": "Staples",
+    "Health Information Services": "Health Care",
+    "Healthcare Plans": "Health Care",
+    "Household & Personal Products": "Staples",
+    "Industrial Distribution": "Industrials",
+    "Information Technology Services": "Tech",
+    "Internet Content & Information": "Communication",
+    "Internet Retail": "Discretionary",
+    "Leisure": "Discretionary",
+    "Lodging": "Travel",
+    "Medical Devices": "Health Care",
+    "Medical Instruments & Supplies": "Health Care",
+    "Mortgage Finance": "Financials",
+    "Oil & Gas Drilling": "Oil",
+    "Oil & Gas E&P": "Oil",
+    "Oil & Gas Equipment & Services": "Oil",
+    "Oil & Gas Integrated": "Oil",
+    "Oil & Gas Midstream": "Energy",
+    "Other Industrial Metals & Mining": "Materials",
+    "Other Precious Metals & Mining": "Materials",
+    "Packaged Foods": "Staples",
+    "Packaging & Containers": "Materials",
+    "Personal Services": "Discretionary",
+    "REIT - Mortgage": "Real Estate",
+    "REIT - Specialty": "Real Estate",
+    "Railroads": "Transportation",
+    "Real Estate Services": "Real Estate",
+    "Rental & Leasing Services": "Industrials",
+    "Resorts & Casinos": "Travel",
+    "Restaurants": "Discretionary",
+    "Scientific & Technical Instruments": "Tech",
+    "Semiconductor Equipment & Materials": "Semiconductors",
+    "Semiconductors": "Semiconductors",
+    "Silver": "Silver",
+    "Software - Application": "Software",
+    "Software - Infrastructure": "Software",
+    "Solar": "Solar",
+    "Specialty Business Services": "Industrials",
+    "Specialty Chemicals": "Materials",
+    "Specialty Industrial Machinery": "Industrials",
+    "Specialty Retail": "Discretionary",
+    "Steel": "Materials",
+    "Telecom Services": "Communication",
+    "Travel Services": "Travel",
+    "Trucking": "Transportation",
+    "Utilities - Independent Power Producers": "Utilities",
+    "Utilities - Regulated Electric": "Utilities"
+  },
+  "etf_categories_without_stock_equivalent": [
+    "AI",
+    "Cannabis",
+    "China",
+    "Clean Energy",
+    "Crypto",
+    "Cybersecurity",
+    "Dow",
+    "EV",
+    "Emerging Markets",
+    "Genomics",
+    "Homebuilders",
+    "Infrastructure",
+    "Innovation",
+    "Memory",
+    "Natural Gas",
+    "Neocloud",
+    "Palladium",
+    "Photonics",
+    "Platinum",
+    "QQQ",
+    "S&P 500",
+    "Small Caps",
+    "Space",
+    "Uranium",
+    "Wheat"
+  ],
+  "unmapped_yahoo_industries": [],
+  "notes": {
+    "shared_vocabulary": "ETF short categories from etf_universe.json. The original example 'Semis' is actually stored as 'Semiconductors' in that file.",
+    "one_to_one_exceptions": {
+      "Semiconductor Equipment & Materials": "Rolled into Semiconductors (SMH/SOXX).",
+      "Software - Application / Software - Infrastructure": "Both map to Software (IGV).",
+      "Aerospace & Defense": "Maps to Aerospace; SPCX/RKLB/HONA could equally be Space.",
+      "Capital Markets": "Maps to Financials, but several liquid names in this Yahoo industry are crypto miners (IREN, MARA, WULF, BMNR) that might belong under Crypto.",
+      "Financial Data & Stock Exchanges": "Maps to Financials; includes COIN, which could be Crypto.",
+      "Information Technology Services": "Maps to Tech; includes some neocloud/crypto-adjacent names (CIFR, APLD).",
+      "Scientific & Technical Instruments": "Maps to Tech; COHR is a photonics name that could be Photonics.",
+      "Oil & Gas Midstream": "Maps to Energy rather than Oil, because midstream is broader than crude.",
+      "Internet Content & Information": "Maps to Communication (XLC) rather than Tech, to match GOOGL/META/NFLX-style media platforms. Could also be Tech.",
+      "Communication Equipment": "Maps to Tech (CSCO, LITE). Could also be Communication.",
+      "Auto Manufacturers including TSLA": "Maps to Auto, not EV. EV is kept as an ETF-only theme."
+    },
+    "FISV": "Fiserv has a Yahoo quote and market cap but a null sector/industry in quoteSummary, so it has no row in this map.",
+    "etf_only_categories": "Index, country, and theme buckets (QQQ, S&P 500, Dow, China, Crypto, AI, etc.) have no direct Yahoo stock-industry equivalent. Leave those on ETFs only unless Nerav wants a second-level theme tag on stocks."
+  },
+  "promoted_at": "2026-11-18T05:22:29-06:00",
+  "promoted_from": "/workspace/artifacts/yahoo_test/industry_map_draft.json",
+  "applied_by": [
+    "yahoo_qqq_pull.py",
+    "yahoo_liquid_pull.py"
+  ],
+  "dashboard_field": "industry",
+  "null_industry_label": "Unclassified",
+  "unmapped_fallback": "raw Yahoo industry name"
+}
