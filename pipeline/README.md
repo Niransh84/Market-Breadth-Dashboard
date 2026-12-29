@@ -36,9 +36,23 @@ without Nerav's approval.
 The TradingView Liquid name list is pulled in three avg-volume-60d windows:
 [5M, ∞), [2M, 5M), [1M, 2M).
 
-Note: the Liquid Leaders caption inside the dashboard template still reads
-"Avg vol 60D > 4.99M". That caption is out of date; the filter applied to the
-data is 1M. Fixing the caption is a dashboard change and needs Nerav's approval.
+## Daily Prep v2 (Dec 29, 2026)
+
+- The template now has a third data block, `HIST` (between `/*HIST_START*/` and
+  `/*HIST_END*/`). `refresh_user_rsi.py` keeps it up to date from the last build:
+  breadth history, previous-session zones and economic events.
+- Optional input `/workspace/artifacts/econ_events.json`:
+  `[{"t":"2027-01-08T13:30:00Z","n":"Nonfarm payrolls","f":"67K","p":"-6K","hi":true}]`.
+  Without it, the events already in the page are kept until they pass.
+- Market holidays are listed through 2027 in both the template (`HOL`) and
+  `refresh_user_rsi.py` (`HOLIDAYS`). Add 2028 to both.
+- The page opens on Daily Prep. `?tab=` links still work.
+
+### Roll back
+
+`git revert <the Daily Prep v2 commit>` and push. That restores the page and every
+pipeline file. If the bots run from a copy in `/workspace/artifacts`, copy the
+reverted `pipeline/` files there too, or the next run will publish v2 again.
 
 ## What each file does
 
