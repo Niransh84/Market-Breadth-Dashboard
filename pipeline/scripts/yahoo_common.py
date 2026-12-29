@@ -352,7 +352,7 @@ def resample_2h(df_1h: pd.DataFrame | None) -> pd.DataFrame | None:
 
 
 def daily_indicators(df: pd.DataFrame | None) -> dict:
-    empty = {"close": None, "EMA20": None, "EMA60": None, "ATRP": None, "open_d": None, "close_d": None, "vol_60d": None}
+    empty = {"close": None, "EMA20": None, "EMA60": None, "ATRP": None, "open_d": None, "close_d": None, "high_d": None, "low_d": None, "vol_60d": None}
     if df is None or df.empty or "Close" not in df.columns:
         return empty
     close = df["Close"]
@@ -375,6 +375,8 @@ def daily_indicators(df: pd.DataFrame | None) -> dict:
         "ATRP": atrp,
         "open_d": o,
         "close_d": c if c is not None else last_close,
+        "high_d": last_num(df["High"]) if "High" in df.columns else None,
+        "low_d": last_num(df["Low"]) if "Low" in df.columns else None,
         "vol_60d": vol_60d,
     }
 

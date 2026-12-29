@@ -5,6 +5,9 @@ Data-only refresh of Nerav's RSI dashboard (user version).
 Reads the read-only master HTML and replaces ONLY two data blocks:
   1. the `const TS = {...};` line (per-tab display timestamps)
   2. the JSON between /*DATASETS_START*/ and /*DATASETS_END*/
+  3. (Daily Prep v2) the JSON between /*HIST_START*/ and /*HIST_END*/, if the
+     master has it: breadth history, previous-session states, economic events.
+     Skipped for the older master, so rolling back only needs the old template.
 Everything else (HTML/CSS/JS/text) is copied byte-for-byte.
 
 Per-ticker shape reverse-engineered from the master (Nov 16 data):
@@ -21,19 +24,88 @@ Ticker order = source JSON order.
 Usage: refresh_user_rsi.py [--master PATH] [--out PATH]
 """
 import argparse, json, math, re, sys
-from datetime import datetime
+from datetime import date, datetime, timedelta
 from pathlib import Path
+from zoneinfo import ZoneInfo
 
 ART = Path("/workspace/artifacts")
 MASTER = ART / "rsi/user_version/rsi_dashboard_user_20261117.html"  # Trade Suggestions on hold per Nerav Nov 18 12:11 PM
 OUT = ART / "rsi/rsi_dashboard_live.html"
 SOURCES = {"QQQ": ART / "qqq_data.json", "LIQUID": ART / "liquid_data.json",
            "CRYPTO": ART / "crypto_data.json", "ETF": ART / "etf_data.json"}
+EVENTS = ART / "econ_events.json"  # optional: [{"t": ISO time, "n": name, "f": forecast, "p": prior, "hi": bool}]
 TABS = ["QQQ", "LIQUID", "CRYPTO", "ETF"]
 TFS = ["1h", "2h", "4h", "d", "w", "m"]
 
 TS_RE = re.compile(r'^const TS = \{.*\};$', re.M)
 DS_RE = re.compile(r'(/\*DATASETS_START\*/\n)(.*?)(\n/\*DATASETS_END\*/)', re.S)
+
+
+HIST_RE = re.compile(r'(/\*HIST_START\*/)(.*?)(/\*HIST_END\*/)', re.S)
+HIST_DAYS = 30
+# NYSE full-day closures. Keep in step with HOL in the template.
+HOLIDAYS = set("""2026-01-01 2026-01-19 2026-02-16 2026-04-03 2026-05-25 2026-06-19 2026-07-03 2026-09-07
+2026-11-26 2026-12-25 2027-01-01 2027-01-18 2027-02-15 2027-03-26 2027-05-31 2027-06-18 2027-07-05
+2027-09-06 2027-11-25 2027-12-24""".split())
+
+
+def session_date(ts, crypto=False):
+    """Trading session a pull belongs to (after 3 PM CT = that day). Crypto uses the calendar day."""
+    d = datetime.fromisoformat(str(ts)).astimezone(ZoneInfo("America/Chicago"))
+    day = d.date()
+    if crypto:
+        return day.isoformat()
+    ok = lambda x: x.weekday() < 5 and x.isoformat() not in HOLIDAYS
+    if not (ok(day) and d.hour >= 15):
+        day -= timedelta(days=1)
+        while not ok(day):
+            day -= timedelta(days=1)
+    return day.isoformat()
+
+
+def state_code(t):
+    """B/S/R zone plus 1 if a pullback/bounce setup is active. Mirrors stCode() in the template."""
+    v = [x for x in (t["rsi_d"], t["rsi_w"]) if x is not None]
+    if not v:
+        return None
+    up, dn = any(x >= 60 for x in v), any(x <= 40 for x in v)
+    z = "S" if up == dn else "B" if up else "R"
+    lo, hi = (40, 50) if z == "B" else (50, 60)
+    s = z != "S" and any(t[k] is not None and lo <= t[k] <= hi for k in ("rsi_1h", "rsi_2h", "rsi_4h"))
+    return z + ("1" if s else "0")
+
+
+def update_hist(hist, DS):
+    """Add this pull to the history. Re-running the same session replaces it."""
+    tabs = hist.setdefault("tabs", {})
+    for tab, ds in DS.items():
+        day = session_date(ds["timestamp"], tab == "CRYPTO")
+        st = {t["ticker"]: c for t in ds["tickers"] if (c := state_code(t))}
+        n = [sum(c[0] == z for c in st.values()) for z in "BSR"]
+        h = tabs.setdefault(tab, {"days": [], "last": None, "prev": None})
+        last = h.get("last")
+        if last and day < last["date"]:
+            continue
+        if last and day > last["date"]:
+            h["prev"] = last
+        h["last"] = {"date": day, "st": st}
+        h["days"] = ([x for x in h["days"] if x[0] != day] + [[day] + n])[-HIST_DAYS:]
+    return hist
+
+
+def read_hist(*paths):
+    """Newest history found in the given HTML files (last build, then master)."""
+    best, key = {}, ""
+    for p in paths:
+        try:
+            m = HIST_RE.search(Path(p).read_text(encoding="utf-8"))
+            h = json.loads(m.group(2)) if m else {}
+        except (OSError, ValueError):
+            continue
+        k = max([(t.get("last") or {}).get("date", "") for t in h.get("tabs", {}).values()] or [""])
+        if h and k >= key and (k > key or not best):
+            best, key = h, k
+    return best
 
 
 def num(v):
@@ -100,6 +172,7 @@ def norm(row, tab):
     t["ema60"] = num(row.get("EMA60") if row.get("EMA60") is not None else row.get("ema60"))
     t["atrp"] = num(row.get("ATRP") if row.get("ATRP") is not None else row.get("atrp"))
     t["trend_quad"] = row.get("quadrant") if isinstance(row.get("quadrant"), str) else None
+    t["high_d"], t["low_d"] = num(row.get("high_d")), num(row.get("low_d"))
     for tf in ("1h", "2h", "4h", "w", "m"):
         t["open_" + tf] = num(row.get("open_" + tf))
         t["close_" + tf] = num(row.get("close_" + tf))
@@ -152,6 +225,7 @@ def load(tab):
 def strip_data(html):
     """Master/output with both data blocks replaced by fixed placeholders."""
     h = TS_RE.sub("const TS = <TS>;", html, count=1)
+    h = HIST_RE.sub(lambda m: m.group(1) + "<HIST>" + m.group(3), h, count=1)
     return DS_RE.sub(lambda m: m.group(1) + "<DATASETS>" + m.group(3), h, count=1)
 
 
@@ -177,6 +251,12 @@ def main():
     ds_json = json.dumps(DS, separators=(",", ":"), ensure_ascii=False).replace("</", "<\\/")
     out = TS_RE.sub(lambda m: ts_line, html, count=1)
     out = DS_RE.sub(lambda m: m.group(1) + ds_json + m.group(3), out, count=1)
+    if HIST_RE.search(html):
+        hist = update_hist(read_hist(a.out, a.master), DS)
+        if EVENTS.exists():
+            hist["events"] = json.loads(EVENTS.read_text())
+        hs = json.dumps(hist, separators=(",", ":"), ensure_ascii=False).replace("</", "<\\/")
+        out = HIST_RE.sub(lambda m: m.group(1) + hs + m.group(3), out, count=1)
     if strip_data(out) != strip_data(html):
         sys.exit("non-data portion changed — aborting")
     tmp = Path(a.out + ".tmp")

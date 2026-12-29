@@ -82,6 +82,7 @@ def main() -> None:
             "rsi_4h": pack["rsi_4h"], "open_4h": pack["open_4h"], "close_4h": pack["close_4h"],
             "rsi_d": pack["rsi_d"], "open_d": pack["open_d"] if pack["open_d"] is not None else ind["open_d"],
             "close_d": pack["close_d"] if pack["close_d"] is not None else ind["close_d"],
+            "high_d": ind["high_d"], "low_d": ind["low_d"],
             "rsi_w": pack["rsi_w"], "open_w": pack["open_w"], "close_w": pack["close_w"],
             "rsi_m": pack["rsi_m"], "open_m": pack["open_m"], "close_m": pack["close_m"],
         })

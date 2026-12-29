@@ -210,6 +210,7 @@ def main() -> None:
             "open_4h": pack["open_4h"], "close_4h": pack["close_4h"],
             "open_d": pack["open_d"] if pack["open_d"] is not None else ind["open_d"],
             "close_d": pack["close_d"] if pack["close_d"] is not None else ind["close_d"],
+            "high_d": ind["high_d"], "low_d": ind["low_d"],
             "open_w": pack["open_w"], "close_w": pack["close_w"],
             "open_m": pack["open_m"], "close_m": pack["close_m"],
         }
