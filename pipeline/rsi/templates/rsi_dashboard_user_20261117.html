@@ -338,6 +338,8 @@ details.how{z-index:40}details.how div{right:auto;left:0;width:min(320px,calc(10
 .sl a{color:var(--ink);font-weight:700;font-size:14px;text-decoration:none}.sl a:hover,.fl a:hover{text-decoration:underline}
 .sl .why{display:flex;flex-wrap:wrap;gap:4px}.sl .lv{grid-column:2/-1;color:#665f8c;font-size:11.5px}
 .tag{font-size:10.5px;font-weight:600;border-radius:6px;padding:1px 6px;background:#f1eff9;color:#4b4474;white-space:nowrap}.tag.go{background:color-mix(in srgb,var(--c) 20%,#fff);color:#1a1240}.tag.no{background:#fff3dc;color:#7a4b00}
+.showing{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:600;border-radius:99px;padding:5px 12px;background:#fff4d6;color:#6b4300;border:1px solid #f0cf7a}.showing-bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:4px 0 6px}
+.prep-sec-head{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:18px 0 8px;padding:8px 14px;border-left:5px solid #3358f0;border-radius:8px;background:#f5f1ff}.prep-sec-head h2{margin:0;font-size:20px}.sec-fresh{font-size:12px;font-weight:600;border-radius:10px;padding:6px 10px;margin:0 0 10px}.sec-fresh.ok{background:#e8f9f3;color:#08664f}.sec-fresh.bad{background:#ffe9ed;color:#a31232;border:1px solid #ffb3c1}#fresh span+span{margin-left:10px}
 .sc{font-weight:700;font-size:13px;white-space:nowrap}.sc small{font-weight:500;color:#665f8c;font-size:10.5px}
 .ev{display:grid;grid-template-columns:auto auto minmax(0,1fr);gap:5px 12px;font-size:12.5px}.ev .d{font-weight:600;white-space:nowrap}.ev .t{color:#665f8c;white-space:nowrap}.ev small{color:#665f8c}
 .cbtn{border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:99px;padding:6px 12px;min-height:34px;font:inherit;font-size:12px;font-weight:600;cursor:pointer}.cbtn:hover{border-color:var(--hi)}
@@ -452,7 +454,7 @@ function plot(){syncTop15Filter();const source=visibleTickers().filter(t=>!cvOn(
  Plotly.react("plot",[tr],{autosize:true,paper_bgcolor:"rgba(0,0,0,0)",plot_bgcolor:"rgba(0,0,0,0)",font:{family:"IBM Plex Sans,sans-serif",color:ink},xaxis:{...ax("Weekly RSI (14)")},yaxis:{...ax("Daily RSI (14)")},shapes,annotations:ann,margin:{t:10,b:92,l:56,r:16},hovermode:"closest",showlegend:false},{responsive:true,displayModeBar:false}).then(gd=>{if(gd.removeAllListeners){gd.removeAllListeners("plotly_hover");gd.removeAllListeners("plotly_unhover");gd.removeAllListeners("plotly_click")}gd.on("plotly_hover",e=>showTip(e,g));gd.on("plotly_unhover",hideTip);gd.on("plotly_click",e=>showTip(e,g))})}
 
 // ---- Focus list ----
-const FT=[["QQQ","QQQ"],["LIQUID","Liquid Leaders"],["ETF","ETF"],["CRYPTO","Crypto"]],TF=["rsi_1h","rsi_2h","rsi_4h","rsi_d","rsi_w","rsi_m"],TFL=["1h","2h","4h","D","W","M"];
+const FT=[["QQQLL","QQQ + Liquid Leaders"],["ETF","ETF"],["CRYPTO","Crypto"]],TF=["rsi_1h","rsi_2h","rsi_4h","rsi_d","rsi_w","rsi_m"],TFL=["1h","2h","4h","D","W","M"];
 
 function switchTab(i){current=i;const f=i==="FOCUS";document.body.classList.toggle("focus",f);
  document.querySelectorAll(".tabs .btn").forEach(b=>b.classList.toggle("active",b.dataset.i===i));
@@ -556,6 +558,7 @@ function combinedIndustryRows(up){
     return {i,X,Y,Z,q,l,both,pct:Y?X/Y*100:0,tickers:[...x[i]].sort()};
   }).sort((a,b)=>b.pct-a.pct||b.X-a.X||a.i.localeCompare(b.i));
 }
+const barOn=i=>prepInd===i;
 function ibarChart(up,rows){
   const cls=up?"bull":"bear";
   const title=up?"▲ Up (Long)":"▼ Down (Short)";
@@ -564,20 +567,20 @@ function ibarChart(up,rows){
   const singles=rows.filter(r=>r.Y===1).sort((a,b)=>a.i.localeCompare(b.i));
   const items=bars.map(r=>{
     const pct=Math.round(r.pct);
-    const on=fsel===r.i?" on":"";
+    const on=barOn(r.i)?" on":"";
     const zhtml=r.Z?`<span class="ibar-zone" title="${r.Z} name${r.Z>1?"s":""} with ${zoneTip}">◎ ${r.Z} setup${r.Z>1?"s":""}</span>`:"";
     const qOnly=Math.max(0,r.q-r.both), lOnly=Math.max(0,r.l-r.both);
     const parts=[["q",qOnly],["b",r.both],["l",lOnly]].filter(([,n])=>n>0);
     const segs=parts.map(([k,n])=>`<i class="ibar-seg ${k}" style="width:${(n/r.X*100).toFixed(2)}%" title="${k==="q"?"QQQ":k==="l"?"LL":"Both"} ${n}"></i>`).join("");
     const tip=`${esc(r.i)}  ${r.X}(${r.Y})  ${r.pct.toFixed(1)}% · QQQ ${r.q} · LL ${r.l}${r.both?` · both ${r.both}`:""}${r.Z?` · ◎ ${r.Z} setup`:""}`;
-    return `<button type="button" class="ibar ${cls}${on}" data-ind="${esc(r.i)}" aria-pressed="${fsel===r.i?"true":"false"}" title="${tip}"><span class="ibar-lab"><span class="ibar-name">${esc(r.i)}</span>${zhtml}</span><span class="ibar-track"><span class="ibar-inner"><span class="ibar-fill" style="width:${Math.max(r.pct,0).toFixed(2)}%">${segs}</span><span class="ibar-badge" style="left:${Math.max(r.pct,0).toFixed(2)}%">${pct}%</span></span></span><span class="ibar-meta">${r.X}(${r.Y})</span></button>`;
+    return `<button type="button" class="ibar ${cls}${on}" data-ind="${esc(r.i)}" aria-pressed="${barOn(r.i)?"true":"false"}" title="${tip}"><span class="ibar-lab"><span class="ibar-name">${esc(r.i)}</span>${zhtml}</span><span class="ibar-track"><span class="ibar-inner"><span class="ibar-fill" style="width:${Math.max(r.pct,0).toFixed(2)}%">${segs}</span><span class="ibar-badge" style="left:${Math.max(r.pct,0).toFixed(2)}%">${pct}%</span></span></span><span class="ibar-meta">${r.X}(${r.Y})</span></button>`;
   }).join("");
   const singleItems=singles.map(r=>{
-    const on=fsel===r.i?" on":"";
+    const on=barOn(r.i)?" on":"";
     const tk=r.tickers&&r.tickers[0]?r.tickers[0]:"";
     const zhtml=r.Z?`<span class="ibar-zone" title="${esc(tk)} has ${zoneTip}">◎ 1 setup</span>`:"";
     const tip=`${esc(r.i)}  ${esc(tk)}  1(1)  100%${r.Z?" · ◎ 1 zone":""}`;
-    return `<button type="button" class="ibar-single ${cls}${on}" data-ind="${esc(r.i)}" aria-pressed="${fsel===r.i?"true":"false"}" title="${tip}"><span class="ibar-single-ind">${esc(r.i)}</span><span class="ibar-single-tk">${esc(tk)}</span>${zhtml}</button>`;
+    return `<button type="button" class="ibar-single ${cls}${on}" data-ind="${esc(r.i)}" aria-pressed="${barOn(r.i)?"true":"false"}" title="${tip}"><span class="ibar-single-ind">${esc(r.i)}</span><span class="ibar-single-tk">${esc(tk)}</span>${zhtml}</button>`;
   }).join("");
   const singleBlock=singles.length?`<div class="ibar-singles"><h4>Single-name industries <span>${singles.length}</span></h4><div class="ibar-singles-list">${singleItems}</div></div>`:"";
   return `<div class="ibar-col ${cls}"><h3>${title} <span>QQQ + LL combined · ${bars.length} industries with 2+ names</span></h3><div class="ibar-list">${items||'<div class="sub">No matches</div>'}</div>${singleBlock}</div>`;
@@ -593,20 +596,26 @@ const dLab=d=>new Date(d+"T12:00:00Z").toLocaleDateString("en-US",{weekday:"shor
 function freshOf(k){const D=DATASETS[k],x=new Date(D.timestamp);if(isNaN(x))return null;
  if(k==="CRYPTO"){const h=(Date.now()-x)/36e5;return{crypto:true,h,bad:h>26}}
  const have=sessionAt(x,900),want=sessionAt(new Date(),990);let n=0,d=have;while(d<want&&n<60){d=dayShift(d,1);if(isTD(d))n++}return{have,want,n,bad:n>0}}
-function freshness(){const e=$("fresh"),k=current==="FOCUS"?fu:current,f=freshOf(k),lab=(FT.find(x=>x[0]===k)||[k,k])[1];if(!e)return;if(!f){e.className="bad";e.textContent="Refresh time unknown";return}
- e.className=f.bad?"bad":"ok";
- e.innerHTML=f.crypto?(f.bad?`⚠ ${lab} data is ${Math.round(f.h)} hours old. Refresh before using it.`:`✓ ${lab} data is ${f.h<1?"under 1 hour":Math.round(f.h)+" hours"} old`)
-  :f.bad?`⚠ ${lab} is ${f.n} session${f.n>1?"s":""} behind: data is through ${dLab(f.have)}, last close was ${dLab(f.want)}.`:`✓ ${lab} is current through ${dLab(f.have)} close`}
+function freshText(k){const f=freshOf(k),lab=(FT.find(x=>x[0]===k)||[k,{LIQUID:"Liquid Leaders"}[k]||k])[1];if(!f)return ["bad","Refresh time unknown"];
+ return [f.bad?"bad":"ok",f.crypto?(f.bad?`⚠ ${lab} data is ${Math.round(f.h)} hours old. Refresh before using it.`:`✓ ${lab} data is ${f.h<1?"under 1 hour":Math.round(f.h)+" hours"} old`)
+  :f.bad?`⚠ ${lab} is ${f.n} session${f.n>1?"s":""} behind: data is through ${dLab(f.have)}, last close was ${dLab(f.want)}.`:`✓ ${lab} is current through ${dLab(f.have)} close`]}
+function freshness(){const e=$("fresh");if(!e)return;
+ if(current==="FOCUS"){const r=shownSecs().map(freshText);e.className=r.some(x=>x[0]==="bad")?"bad":"ok";e.innerHTML=r.map(x=>"<span>"+x[1]+"</span>").join("");return}
+ const k=current,[cls,txt]=freshText(k);e.className=cls;e.innerHTML=txt}
 
 // ---- Daily Prep ----
 const WRAPPED=new Set(["STETH","WSTETH","WBETH","WETH","WEETH","WBTC","CBBTCC"]);
-let fu="QQQ",fq="",alOnly=false,fsort={k:"score",d:-1};
-try{const v=localStorage.getItem("prepUniverse");if(FT.some(x=>x[0]===v))fu=v}catch(e){}
+// One Daily Prep page (as pre-v2): industry breakdown on top, then QQQ, Liquid Leaders, ETF, Crypto sections.
+// prepInd = industry picked in the breakdown (filters every widget below); table tools state per section.
+let prepInd="",prepZo=false;
+const mkS=()=>({fq:"",alOnly:false,fsort:{k:"score",d:-1}}),FS={QQQ:mkS(),LIQUID:mkS(),ETF:mkS(),CRYPTO:mkS()};
+const shownSecs=()=>["QQQ","LIQUID","ETF","CRYPTO"],secLab=k=>k==="LIQUID"?"Liquid Leaders":k==="CRYPTO"?"Crypto":k;
+const inInd=t=>!prepInd||(t.industry||"Unclassified")===prepInd;
 const uni=k=>k==="CRYPTO"?DATASETS[k].tickers.filter(t=>!WRAPPED.has(t.ticker)):DATASETS[k].tickers;
 const stCode=t=>t.c?({Bullish:"B",Sideways:"S",Bearish:"R"})[t.c.z]+(setupTF(t,true).length||setupTF(t,false).length?"1":"0"):null;
 function changesHTML(k){const h=(HIST.tabs||{})[k],pv=h&&h.prev;if(!pv||!pv.st)return '<p class="fv-sub">No earlier session stored yet.</p>';
  const g={nb:[],nr:[],lb:[],lr:[],su:[],sd:[]};
- uni(k).forEach(t=>{const a=pv.st[t.ticker],b=stCode(t);if(!a||!b)return;const p=a[0],c=b[0];
+ uni(k).filter(inInd).forEach(t=>{const a=pv.st[t.ticker],b=stCode(t);if(!a||!b)return;const p=a[0],c=b[0];
   if(p!==c){if(c==="B")g.nb.push(t);else if(c==="R")g.nr.push(t);if(p==="B"&&c==="S")g.lb.push(t);if(p==="R"&&c==="S")g.lr.push(t)}
   if(b[1]==="1"&&!(a[1]==="1"&&p===c))(c==="B"?g.su:g.sd).push(t)});
  const row=(l,a,c)=>{const s=a.slice().sort((x,y)=>(y.mcap||0)-(x.mcap||0)),m=16;return `<dt>${l} <span class="sub">${a.length}</span></dt><dd class="${c}">${s.slice(0,m).map(t=>tvA(t,"tkc")).join("")||'<span class="sub">none</span>'}${s.length>m?`<details><summary class="sub" style="cursor:pointer">+${s.length-m} more</summary><div style="display:flex;flex-wrap:wrap;gap:4px;margin-top:4px">${s.slice(m).map(t=>tvA(t,"tkc")).join("")}</div></details>`:""}</dd>`};
@@ -623,49 +632,61 @@ function eventsHTML(){const now=Date.now()-36e5,ev=(HIST.events||[]).filter(e=>D
  return `<div class="ev">${ev.map(e=>{const x=new Date(e.t),d=x.toLocaleDateString("en-US",{weekday:"short",month:"short",day:"numeric",timeZone:"America/Chicago"}),o=d===last?"":d;last=d;return `<span class="d">${o}</span><span class="t">${e.allday?"":x.toLocaleTimeString("en-US",{hour:"numeric",minute:"2-digit",timeZone:"America/Chicago"})}</span><span>${e.hi?"<b>"+esc(e.n)+"</b>":esc(e.n)}${e.f||e.p?` <small>${[e.f?"forecast "+esc(e.f):"",e.p?"prior "+esc(e.p):""].filter(Boolean).join(", ")}</small>`:""}</span>`}).join("")}</div>`}
 const COLS=[["ticker","Ticker",r=>r.t.ticker],["score","Score",r=>r.score],...TF.map((k,i)=>[k,TFL[i],r=>r.t[k]]),["close","Price",r=>r.t.close],["e20","vs EMA20",r=>emaPct(r.t,"ema20")],["e60","vs EMA60",r=>emaPct(r.t,"ema60")],["atrp","ATR%",r=>r.t.atrp],["high_d","Day high",r=>r.t.high_d],["low_d","Day low",r=>r.t.low_d]];
 function colsFor(k){const T=DATASETS[k].tickers,has=f=>T.some(t=>nn(t[f]));return COLS.filter(c=>c[0]==="e20"?has("ema20"):c[0]==="e60"?has("ema60"):c[0]==="high_d"||c[0]==="low_d"?has(c[0]):true)}
-function prepTable(rows,up,cols){const c=cols.find(x=>x[0]===fsort.k)||cols[1];let a=rows;
+function prepTable(rows,up,cols,k){const fsort=FS[k].fsort,c=cols.find(x=>x[0]===fsort.k)||cols[1];let a=rows;
  if(!(fsort.k==="score"&&fsort.d===-1))a=rows.slice().sort((x,y)=>{const p=c[2](x),q=c[2](y);if(p==null)return q==null?0:1;if(q==null)return -1;return(typeof p==="string"?p.localeCompare(q):p-q)*fsort.d});
  if(!a.length)return '<p class="fv-sub">No matches with these filters.</p>';
- return `<div class="tw ${up?"bull":"bear"}"><table class="fl"><thead><tr>${cols.map(x=>`<th class="${x[0]==="ticker"?"tkcol":x[0].startsWith("rsi_")?"tf":"n"}" aria-sort="${fsort.k===x[0]?(fsort.d>0?"ascending":"descending"):"none"}"><button type="button" data-sort="${x[0]}">${x[1]}${fsort.k===x[0]?(fsort.d>0?" ↑":" ↓"):""}</button></th>`).join("")}</tr></thead><tbody>${a.map(r=>`<tr>${cols.map(x=>{const v=x[2](r),k=x[0];
+ return `<div class="tw ${up?"bull":"bear"}"><table class="fl"><thead><tr>${cols.map(x=>`<th class="${x[0]==="ticker"?"tkcol":x[0].startsWith("rsi_")?"tf":"n"}" aria-sort="${fsort.k===x[0]?(fsort.d>0?"ascending":"descending"):"none"}"><button type="button" data-sort="${x[0]}" data-sec="${k}">${x[1]}${fsort.k===x[0]?(fsort.d>0?" ↑":" ↓"):""}</button></th>`).join("")}</tr></thead><tbody>${a.map(r=>`<tr>${cols.map(x=>{const v=x[2](r),k=x[0];
   if(k==="ticker")return `<td class="tkcol">${tvA(r.t)}${r.al?"":' <span class="tag no" title="Most of its industry is not in this trend">Ind. ✕</span>'}<small data-ind="${esc(r.t.industry||"Unclassified")}" title="Filter by ${esc(r.t.industry||"Unclassified")}">${esc(r.t.industry||"Unclassified")}</small></td>`;
   if(k==="score")return `<td class="n"><b title="${esc(r.why)}">${v}</b></td>`;
   if(k.startsWith("rsi_")){if(!nn(v))return '<td class="tf"><span class="r zn">n/a</span></td>';const ring=r.z.includes(TF.indexOf(k));return `<td class="tf"><span class="r ${v>=60?"zb":v<=40?"zr":"zs"}${ring?" ring":""}" title="${v.toFixed(2)}${ring?(up?" · pullback zone":" · bounce zone"):""}">${Math.round(v)}</span></td>`}
   if(k==="e20"||k==="e60")return `<td class="n ${v==null?"":v>0?"up-t":"dn-t"}">${sgn(v)}</td>`;
   return `<td class="n">${k==="atrp"?(nn(v)?v.toFixed(1)+"%":"–"):fmtP(v)}</td>`}).join("")}</tr>`).join("")}</tbody></table></div>`}
 function prepRows(k,up){const all=uni(k),status=industryStatus(all);return fRows(all,up,status)}
-function applyF(rows){const q=fq.toLowerCase();return rows.filter(r=>(!fsel||(r.t.industry||"Unclassified")===fsel)&&(!zo||r.z.length)&&(!alOnly||r.al)&&(!q||r.t.ticker.toLowerCase().includes(q)||r.t.name.toLowerCase().includes(q)))}
-function tablesHTML(){const cols=colsFor(fu),u0=prepRows(fu,true),d0=prepRows(fu,false),u=applyF(u0),d=applyF(d0);let hint="";
- if(!u.length&&!d.length&&(fsel||fq)){const o=FT.filter(x=>x[0]!==fu).map(x=>[x,applyF(prepRows(x[0],true)).length+applyF(prepRows(x[0],false)).length]).filter(x=>x[1]);
-  if(o.length)hint=`<p class="fv-sub">Matches elsewhere: ${o.map(([x,n])=>`<button type="button" class="cbtn" data-uni="${x[0]}">${x[1]} (${n})</button>`).join(" ")}</p>`}
- const T=(rows,tot,up)=>`<div class="ut ${up?"bull":"bear"}"><div class="fv-bar" style="margin:0 0 4px"><h3 style="margin:0">${up?"▲ Up (Long)":"▼ Down (Short)"} <span>${rows.length===tot?tot:rows.length+" of "+tot} names</span></h3>${rows.length?`<button type="button" class="cbtn" style="margin-left:auto" data-copy="${up?"up":"dn"}">Copy for TradingView</button>`:""}</div>${prepTable(rows,up,cols)}</div>`;
+function applyF(rows,k){const S=FS[k],q=S.fq.toLowerCase();return rows.filter(r=>inInd(r.t)&&(!prepZo||r.z.length)&&(!S.alOnly||r.al)&&(!q||r.t.ticker.toLowerCase().includes(q)||r.t.name.toLowerCase().includes(q)))}
+function tablesHTML(k){const S=FS[k],cols=colsFor(k),u0=prepRows(k,true),d0=prepRows(k,false),u=applyF(u0,k),d=applyF(d0,k);let hint="";
+ if(!u.length&&!d.length&&(prepInd||prepZo||S.fq)){const o=["QQQ","LIQUID","ETF","CRYPTO"].filter(x=>x!==k).map(x=>[x,applyF(prepRows(x,true),k).length+applyF(prepRows(x,false),k).length]).filter(x=>x[1]);
+  if(o.length)hint=`<p class="fv-sub">Matches elsewhere: ${o.map(([x,n])=>`<a class="cbtn" href="#prepSec-${x}">${secLab(x)} (${n})</a>`).join(" ")}</p>`}
+ const T=(rows,tot,up)=>`<div class="ut ${up?"bull":"bear"}"><div class="fv-bar" style="margin:0 0 4px"><h3 style="margin:0">${up?"▲ Up (Long)":"▼ Down (Short)"} <span>${rows.length===tot?tot:rows.length+" of "+tot} names</span></h3>${rows.length?`<button type="button" class="cbtn" style="margin-left:auto" data-copy="${up?"up":"dn"}" data-sec="${k}">Copy for TradingView</button>`:""}</div>${prepTable(rows,up,cols,k)}</div>`;
  return `${hint}<div class="ud">${T(u,u0.length,true)}${T(d,d0.length,false)}</div>`}
-function drawTables(){$("prepTables").innerHTML=tablesHTML()}
+function drawTables(k){if(k){$("prepTables-"+k).innerHTML=tablesHTML(k);return}shownSecs().forEach(x=>drawTables(x))}
 function toast(m){document.querySelectorAll(".toast").forEach(e=>e.remove());const e=document.createElement("div");e.className="toast";e.setAttribute("role","status");e.textContent=m;document.body.appendChild(e);setTimeout(()=>e.remove(),2600)}
-async function copyList(up){const a=applyF(prepRows(fu,up)).map(r=>r.t.symbol||r.t.ticker),s=a.join(",");let ok=false;try{await navigator.clipboard.writeText(s);ok=true}catch(e){const x=document.createElement("textarea");x.value=s;x.style.cssText="position:fixed;opacity:0";document.body.appendChild(x);x.select();try{ok=document.execCommand("copy")}catch(_){}x.remove()}toast(ok?`Copied ${a.length} symbols`:"Copy was blocked by the browser")}
-function renderFocus(){const D=DATASETS[fu],lab=FT.find(x=>x[0]===fu)[1],u=prepRows(fu,true),d=prepRows(fu,false),ind=[...new Set(["QQQ","LIQUID",fu].flatMap(k=>DATASETS[k].tickers.map(t=>t.industry||"Unclassified")))].sort();
+async function copyList(up,k){const a=applyF(prepRows(k,up),k).map(r=>r.t.symbol||r.t.ticker),s=a.join(",");let ok=false;try{await navigator.clipboard.writeText(s);ok=true}catch(e){const x=document.createElement("textarea");x.value=s;x.style.cssText="position:fixed;opacity:0";document.body.appendChild(x);x.select();try{ok=document.execCommand("copy")}catch(_){}x.remove()}toast(ok?`Copied ${a.length} symbols`:"Copy was blocked by the browser")}
+function secFresh(k){const [cls,txt]=freshText(k);return '<div class="sec-fresh '+cls+'">'+txt+'</div>'}
+function secTools(k){const S=FS[k];return '<div class="fv-bar"><input data-fq="'+k+'" class="search" type="search" placeholder="Search ticker" aria-label="Search ticker" autocomplete="off" value="'+esc(S.fq)+'"><label><input type="checkbox" data-al="'+k+'"'+(S.alOnly?' checked':'')+'> Industry aligned only</label></div>'}
+function scoreHTML(){return '<section class="panel"><details><summary style="cursor:pointer;font-weight:600">How the score works</summary><p class="fv-sub" style="margin:8px 0 0">3 points for a pullback (long) or bounce (short) on 1h, 2h or 4h. 1 more if two timeframes are in the zone. 2 if daily and weekly RSI agree. 2 if the industry is aligned. 1 if EMA20 and EMA60 agree with the trend. 1 if price is within 1 ATR of EMA20. Ties go to the stronger daily and weekly RSI. Crypto has no EMA data, so its maximum is 8. It ranks what to look at first. It is not a prediction.</p></details></section>'}
+function sectionHTML(k){const lab=secLab(k),u=applyF(prepRows(k,true),k),d=applyF(prepRows(k,false),k),tu=prepRows(k,true).length,td=prepRows(k,false).length,f=!!prepInd||prepZo;
+ return '<div class="prep-sec-head" id="prepSec-'+k+'"><h2>'+esc(lab)+'</h2><span class="sub">'+(f?u.length+' of '+tu+' up, '+d.length+' of '+td+' down':tu+' up, '+td+' down')+' · Refreshed '+esc(TS[k]||'n/a')+'</span>'+(prepInd?'<span class="sub">· '+esc(prepInd)+'</span>':'')+'</div>'+secFresh(k)
+ +'<div class="fv-grid"><section class="panel"><div class="ph"><h2>What changed</h2><span class="sub">'+esc(lab)+'</span></div>'+changesHTML(k)+'</section><section class="panel trend"><div class="ph"><h2>Breadth trend</h2><span class="sub">'+esc(lab)+(prepInd?' · whole list, not filtered by industry':'')+'</span></div>'+trendHTML(k)+'</section></div>'
+ +'<div class="fv-grid"><section class="panel"><div class="ph"><h2>Top 10 long</h2><span class="sub">'+esc(lab)+'</span></div>'+shortHTML(u,true)+'</section><section class="panel"><div class="ph"><h2>Top 10 short</h2><span class="sub">'+esc(lab)+'</span></div>'+shortHTML(d,false)+'</section></div>'
+ +'<section class="panel prep-all" id="prepAll-'+k+'"><div class="ph"><h2>All '+esc(lab)+' names</h2><span class="sub">Tap a column to sort · ring = in the pullback or bounce zone</span></div>'+secTools(k)+'<div id="prepTables-'+k+'">'+tablesHTML(k)+'</div></section>'}
+function filterBarHTML(ind){return '<div class="fbar"><div class="fl-sel"><label class="sub"><input type="checkbox" id="zo"'+(prepZo?' checked':'')+'> Active setups only</label><select id="fsel" aria-label="Filter by industry"><option value="">All industries</option>'+ind.map(i=>'<option value="'+esc(i)+'"'+(i===prepInd?' selected':'')+'>'+esc(i)+'</option>').join('')+'</select></div>'+(prepInd?'<span class="showing" role="status">showing: <b>'+esc(prepInd)+'</b> · <button type="button" class="cbtn" id="ibarClear">clear</button></span>':'<span class="sub">Tap an industry bar or name to filter everything below</span>')+'</div>'}
+function renderFocus(){const secs=shownSecs();
+ const ind=[...new Set(Object.values(DATASETS).flatMap(D=>D.tickers.map(t=>t.industry||'Unclassified')))].sort();
  const upBars=combinedIndustryRows(true),downBars=combinedIndustryRows(false),upB=upBars.filter(r=>r.Y>=2),dnB=downBars.filter(r=>r.Y>=2);
- $("focusView").innerHTML=`<div class="fv-bar"><div class="seg" role="group" aria-label="Universe">${FT.map(x=>`<button type="button" data-uni="${x[0]}" aria-pressed="${x[0]===fu}">${x[1]}</button>`).join("")}</div>${fu==="CRYPTO"?'<span class="sub">Wrapped and staked copies of BTC and ETH are hidden here</span>':""}</div>
- <div class="fv-grid"><section class="panel"><div class="ph"><h2>What changed</h2></div>${changesHTML(fu)}</section><section class="panel trend"><div class="ph"><h2>Breadth trend</h2><span class="sub">${esc(lab)}</span></div>${trendHTML(fu)}</section></div>
- <div class="fv-grid"><section class="panel"><div class="ph"><h2>Top 10 long</h2><span class="sub">${esc(lab)}</span></div>${shortHTML(u,true)}</section><section class="panel"><div class="ph"><h2>Top 10 short</h2><span class="sub">${esc(lab)}</span></div>${shortHTML(d,false)}</section></div>
- <section class="panel"><details><summary style="cursor:pointer;font-weight:600">How the score works</summary><p class="fv-sub" style="margin:8px 0 0">3 points for a pullback (long) or bounce (short) on 1h, 2h or 4h. 1 more if two timeframes are in the zone. 2 if daily and weekly RSI agree. 2 if the industry is aligned. 1 if EMA20 and EMA60 agree with the trend. 1 if price is within 1 ATR of EMA20. Ties go to the stronger daily and weekly RSI. ${fu==="CRYPTO"?"Crypto has no EMA data, so its maximum is 8. ":""}It ranks what to look at first. It is not a prediction.</p></details></section>
- <section class="panel"><div class="ph"><h2>Economic calendar</h2><span class="sub">Central time · bold = high impact</span></div>${eventsHTML()}</section>
- <section class="panel" id="prepAll"><div class="ph"><h2>All ${esc(lab)} names</h2><span class="sub">Tap a column to sort · ring = in the pullback or bounce zone</span></div><div class="fv-bar"><input id="fq" class="search" type="search" placeholder="Search ticker" aria-label="Search ticker" autocomplete="off" value="${esc(fq)}"><select id="fsel" aria-label="Filter by industry"><option value="">All industries</option>${ind.map(i=>`<option value="${esc(i)}"${i===fsel?" selected":""}>${esc(i)}</option>`).join("")}</select><label><input type="checkbox" id="zo"${zo?" checked":""}> Active setups only</label><label><input type="checkbox" id="al"${alOnly?" checked":""}> Industry aligned only</label>${fsel?`<button type="button" class="cbtn" id="ibarClear">Clear industry ✕</button>`:""}</div><div id="prepTables">${tablesHTML()}</div></section>
- <section class="panel ibar-panel"><div class="ibar-head"><div><h2>Industry breadth</h2><span class="sub">QQQ and Liquid Leaders names, each counted once. Bar = share of the industry in this trend. Tap one to filter the table above.</span></div><div class="hk"><div class="kr bull"><i></i><span>Up industries<small>${upB.filter(r=>r.Z).length} with pullbacks</small></span><b>${upB.length}</b></div><div class="kr bear"><i></i><span>Down industries<small>${dnB.filter(r=>r.Z).length} with bounces</small></span><b>${dnB.length}</b></div></div></div>
- <div class="ibar-legend"><span><i class="lq"></i>QQQ share (Up)</span><span><i class="ll"></i>LL share (Up)</span><span><i class="dq"></i>QQQ share (Down)</span><span><i class="dl"></i>LL share (Down)</span><span>◎ active setup</span></div>
- <div class="ibar-grid">${ibarChart(true,upBars)}${ibarChart(false,downBars)}</div></section>`;
- $("sub").innerHTML=`<span class="meta-title">Daily Prep</span><span class="meta-sep">·</span><span class="meta-count">${esc(lab)}: ${u.length} up, ${d.length} down</span><span class="meta-sep">·</span><span class="meta-refresh-label">Refreshed</span><span class="meta-refresh-time">${esc(TS[fu]||"n/a")}</span>`;freshness()}
+ const counts=k=>{const u=applyF(prepRows(k,true),k).length,d=applyF(prepRows(k,false),k).length;return esc(secLab(k))+': '+u+' up, '+d+' down'};
+ $('focusView').innerHTML=filterBarHTML(ind)
+  +'<section class="panel ibar-panel"><div class="ibar-head"><div><h2>Industry breadth</h2><span class="sub">QQQ and Liquid Leaders names, each counted once. Bar = share of the industry in this trend. Tap a bar or name to filter every section below.</span></div><div class="hk"><div class="kr bull"><i></i><span>Up industries<small>'+upB.filter(r=>r.Z).length+' with pullbacks</small></span><b>'+upB.length+'</b></div><div class="kr bear"><i></i><span>Down industries<small>'+dnB.filter(r=>r.Z).length+' with bounces</small></span><b>'+dnB.length+'</b></div></div></div>'
+  +'<div class="ibar-legend"><span><i class="lq"></i>QQQ share (Up)</span><span><i class="ll"></i>LL share (Up)</span><span><i class="dq"></i>QQQ share (Down)</span><span><i class="dl"></i>LL share (Down)</span><span>◎ active setup</span></div>'
+  +'<div class="ibar-grid">'+ibarChart(true,upBars)+ibarChart(false,downBars)+'</div></section>'
+  +(prepInd?'<div class="showing-bar"><span class="showing" role="status">showing: <b>'+esc(prepInd)+'</b> · <button type="button" class="cbtn" data-clearind="1">clear</button></span><span class="sub">Every section below is filtered to this industry.</span></div>':'')
+  +secs.map(k=>sectionHTML(k)).join('')
+  +scoreHTML()+'<section class="panel"><div class="ph"><h2>Economic calendar</h2><span class="sub">Central time · bold = high impact</span></div>'+eventsHTML()+'</section>';
+ const tot=secs.reduce((a,k)=>a+applyF(prepRows(k,true),k).length+applyF(prepRows(k,false),k).length,0);
+ $('sub').innerHTML='<span class="meta-title">Daily Prep</span><span class="meta-sep">·</span><span class="meta-count"><b style="color:var(--hi)">'+tot+'</b> entries · '+secs.map(counts).join(' · ')+'</span>'+(prepInd?'<span class="meta-sep">·</span><span>'+esc(prepInd)+'</span>':'');
+ freshness()}
+
+$('focusView').addEventListener('click',e=>{const T=e.target;
+ const so=T.closest('[data-sort]');if(so){const k=so.dataset.sort,F=FS[so.dataset.sec].fsort;FS[so.dataset.sec].fsort=F.k===k?{k,d:-F.d}:{k,d:k==='ticker'?1:-1};drawTables(so.dataset.sec);return}
+ const cp=T.closest('[data-copy]');if(cp){copyList(cp.dataset.copy==='up',cp.dataset.sec);return}
+ if(T.closest('#ibarClear')||T.closest('[data-clearind]')){prepInd='';renderFocus();return}
+ const x=T.closest('[data-ind]');if(!x||!x.dataset.ind)return;
+ const n=x.dataset.ind;prepInd=prepInd===n?'':n;renderFocus()});
+$('focusView').addEventListener('change',e=>{const d=e.target.dataset;if(e.target.id==='fsel'){prepInd=e.target.value;renderFocus()}if(e.target.id==='zo'){prepZo=e.target.checked;renderFocus()}if(d.al){FS[d.al].alOnly=e.target.checked;drawTables(d.al)}});
+$('focusView').addEventListener('input',e=>{const d=e.target.dataset;if(d.fq){FS[d.fq].fq=e.target.value.trim();drawTables(d.fq)}});
 
 
 document.querySelector(".tabs").addEventListener("click",e=>{const b=e.target.closest(".btn");if(b)switchTab(b.dataset.i)});
 $("groups").addEventListener("click",e=>{const it=e.target.closest(".it");if(!it)return;const n=decodeURIComponent(it.dataset.ind);sel=sel===n?null:n;render()});
-$("focusView").addEventListener("click",e=>{const T=e.target,un=T.closest("[data-uni]");
- if(un){fu=un.dataset.uni;if(un.closest(".seg")){fsel="";fq=""}try{localStorage.setItem("prepUniverse",fu)}catch(_){}renderFocus();return}
- const so=T.closest("[data-sort]");if(so){const k=so.dataset.sort;fsort=fsort.k===k?{k,d:-fsort.d}:{k,d:k==="ticker"?1:-1};drawTables();return}
- const cp=T.closest("[data-copy]");if(cp){copyList(cp.dataset.copy==="up");return}
- if(T.closest("#ibarClear")){fsel="";renderFocus();return}
- const x=T.closest("[data-ind]");if(!x||!x.dataset.ind)return;fsel=fsel===x.dataset.ind?"":x.dataset.ind;renderFocus();if(fsel&&x.closest(".ibar-panel"))$("prepAll").scrollIntoView({block:"start"})});
-$("focusView").addEventListener("change",e=>{const i=e.target.id;if(i==="fsel"){fsel=e.target.value;renderFocus()}if(i==="zo"){zo=e.target.checked;drawTables()}if(i==="al"){alOnly=e.target.checked;drawTables()}});
-$("focusView").addEventListener("input",e=>{if(e.target.id==="fq"){fq=e.target.value.trim();drawTables()}});
 $("tickerSearch").addEventListener("input",e=>{searchTerm=e.target.value.trim();if(current!=="FOCUS")render()});
  $("strongRows").addEventListener("click",e=>{const row=e.target.closest("[data-conviction]");if(!row)return;convictionFilter=convictionFilter===row.dataset.conviction?"ALL":row.dataset.conviction;sel=null;if(current!=="FOCUS")render()});
 $("strongRows").addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){const row=e.target.closest("[data-conviction]");if(row){e.preventDefault();row.click()}}});
