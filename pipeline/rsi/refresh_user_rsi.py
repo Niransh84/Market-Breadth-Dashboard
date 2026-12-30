@@ -7,8 +7,6 @@ Reads the read-only master HTML and replaces ONLY two data blocks:
   2. the JSON between /*DATASETS_START*/ and /*DATASETS_END*/
   3. (Daily Prep v2) the JSON between /*HIST_START*/ and /*HIST_END*/, if the
      master has it: breadth history, previous-session states, economic events.
-     Also keeps tabs.QQQLL, the combined QQQ + Liquid Leaders history used by
-     the Daily Prep combined view.
      Skipped for the older master, so rolling back only needs the old template.
 Everything else (HTML/CSS/JS/text) is copied byte-for-byte.
 
@@ -92,57 +90,6 @@ def update_hist(hist, DS):
             h["prev"] = last
         h["last"] = {"date": day, "st": st}
         h["days"] = ([x for x in h["days"] if x[0] != day] + [[day] + n])[-HIST_DAYS:]
-    return hist
-
-
-COMBINED = "QQQLL"  # Daily Prep combined QQQ + Liquid Leaders universe (history key only)
-
-
-def hist_of(path):
-    try:
-        m = HIST_RE.search(Path(path).read_text(encoding="utf-8"))
-        return json.loads(m.group(2)) if m else {}
-    except (OSError, ValueError, TypeError):
-        return {}
-
-
-def combined_state(DS):
-    """State codes for the union of QQQ and Liquid Leaders, each ticker once (QQQ row wins an overlap)."""
-    st = {}
-    for tab in ("LIQUID", "QQQ"):
-        for t in DS[tab]["tickers"]:
-            c = state_code(t)
-            if c:
-                st[t["ticker"]] = c
-    return st
-
-
-def update_combined(hist, DS, master):
-    """Keep the combined universe's history in step with this pull.
-
-    The stored per-tab history only keeps daily counts, not which names were in
-    both lists, so past combined days cannot be rebuilt from it. The master
-    template carries a seed (tabs.QQQLL) recomputed from the saved snapshots of
-    past publishes, counting each ticker once. It is used only while the history
-    being updated has no combined entry yet. After that, each refresh adds or
-    replaces the current session exactly like the per-tab history does.
-    """
-    tabs = hist.setdefault("tabs", {})
-    if COMBINED not in tabs:
-        seed = (hist_of(master).get("tabs") or {}).get(COMBINED)
-        if seed:
-            tabs[COMBINED] = json.loads(json.dumps(seed))
-    day = max(session_date(DS["QQQ"]["timestamp"]), session_date(DS["LIQUID"]["timestamp"]))
-    st = combined_state(DS)
-    n = [sum(c[0] == z for c in st.values()) for z in "BSR"]
-    h = tabs.setdefault(COMBINED, {"days": [], "last": None, "prev": None})
-    last = h.get("last")
-    if last and day < last["date"]:
-        return hist
-    if last and day > last["date"]:
-        h["prev"] = last
-    h["last"] = {"date": day, "st": st}
-    h["days"] = ([x for x in h["days"] if x[0] != day] + [[day] + n])[-HIST_DAYS:]
     return hist
 
 
@@ -306,7 +253,6 @@ def main():
     out = DS_RE.sub(lambda m: m.group(1) + ds_json + m.group(3), out, count=1)
     if HIST_RE.search(html):
         hist = update_hist(read_hist(a.out, a.master), DS)
-        hist = update_combined(hist, DS, a.master)
         if EVENTS.exists():
             hist["events"] = json.loads(EVENTS.read_text())
         hs = json.dumps(hist, separators=(",", ":"), ensure_ascii=False).replace("</", "<\\/")
